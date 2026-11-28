@@ -1,0 +1,14 @@
+/nos-placements https://map.usathleticperformance.com/#tab-us 301
+/en/nos-placements https://map.usathleticperformance.com/#tab-us 301
+# Anciennes URL Framer avec accents -> pages reconstruites (pour le passage hors de Framer)
+/conditions-g%C3%A9n%C3%A9rales-d-utilisation    /conditions-generales-d-utilisation    301
+/conditions-générales-d-utilisation              /conditions-generales-d-utilisation    301
+/politique-de-confidentialit%C3%A9               /politique-de-confidentialite          301
+/politique-de-confidentialité                    /politique-de-confidentialite          301
+/en/conditions-g%C3%A9n%C3%A9rales-d-utilisation /en/conditions-generales-d-utilisation 301
+/en/conditions-générales-d-utilisation           /en/conditions-generales-d-utilisation 301
+/en/politique-de-confidentialit%C3%A9            /en/politique-de-confidentialite       301
+/en/politique-de-confidentialité                 /en/politique-de-confidentialite       301
+/styleguide                                      /                                      301
+/en/styleguide                                   /en/                                   301
+/es/*                                            /en/:splat                             301
