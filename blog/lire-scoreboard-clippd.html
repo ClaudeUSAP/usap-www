@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="google-site-verification" content="eI2rvp5GJ7gfkSiOPf5IiVyiWR6FhoZ0eevWPACvVYA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment lire Scoreboard (Clippd), le site des classements du golf universitaire | US Athletic Performance</title>
+<meta name="description" content="Classements, fiches joueurs, résultats d’équipe, live scoring : comment utiliser Scoreboard by Clippd pour évaluer une équipe, estimer son temps de jeu et suivre un joueur en université américaine.">
+<link rel="canonical" href="https://usathleticperformance.com/blog/lire-scoreboard-clippd"><link rel="alternate" hreflang="fr" href="https://usathleticperformance.com/blog/lire-scoreboard-clippd"><link rel="alternate" hreflang="en" href="https://usathleticperformance.com/en/blog/lire-scoreboard-clippd">
+<meta property="og:type" content="article"><meta property="og:title" content="Comment lire Scoreboard (Clippd), le site des classements du golf universitaire"><meta property="og:description" content="Classements, fiches joueurs, résultats d’équipe, live scoring : comment utiliser Scoreboard by Clippd pour évaluer une équipe, estimer son temps de jeu et suivre un joueur en université américaine."><meta property="og:image" content="https://usathleticperformance.com/assets/img/Tw9UUdLNVsoLGQhGJ3IiiUJZ9E.jpg">
+<link rel="icon" href="../assets/img/k2LvxVECfGrpmPZzAe7CvXziE.png" media="(prefers-color-scheme: light)"><link rel="icon" href="../assets/img/wTsj7CSoNiLLhJ7P1HN7DN7wJM.png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="../assets/img/wTsj7CSoNiLLhJ7P1HN7DN7wJM.png">
+<style>
+@font-face{font-family:"Pangaia B";src:url(../assets/fonts/dg7RUUdaOzUVbIosox8O7OeU9oA.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"InterF";font-weight:400;src:url(../assets/fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"InterF";font-weight:700;src:url(../assets/fonts/VgYFWiwsAC5OYxAycRXXvhze58.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"InterF";font-weight:400;font-style:italic;src:url(../assets/fonts/pKRFNWFoZl77qYCAIp84lN1h944.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Stellar R";src:url(../assets/fonts/x8Reks57wrOv3mwO7LHQqH3y60w.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Stellar B";src:url(../assets/fonts/j2DLAxhsZidwegMqSfX6V8QkKMo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pangaia BI";src:url(../assets/fonts/Vws3ns0NhKV8M24m0DY29Nz340.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Panfleta";src:url(../assets/fonts/jOr1dRh69u2YNYElCRAhMNCWM.woff2) format("woff2");font-display:swap}
+/*FONTS*/
+:root{--bg:#FAF9F6;--navy:#142F88;--navy2:#132F88;--deep:#0C2363;--blue:#1945B3;--peri:#587DF1;--peri-l:#91AAF5;--orange:#FF781C;--orange2:#FF781B;--peach:#F4A96D;--yellow:#F9C043}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:#111;font-family:"Stellar R",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;zoom:var(--z,1)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:none}
+/* every section is authored on the 1512px Framer desktop frame */
+.sec{position:relative;width:100%}
+.st{position:relative;width:1512px;height:100%;margin:0 auto}
+.ab{position:absolute}
+.R{font-family:"Stellar R"}.B{font-family:"Stellar B";font-weight:400}.I{font-family:"Pangaia BI";font-weight:400}.P{font-family:"Panfleta"}
+.hand{font-family:"Pangaia BI";color:var(--yellow);font-size:26px;line-height:1.2;letter-spacing:-.02em}
+[data-a]{will-change:transform,opacity}
+
+/* buttons */
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:14px;height:50px;border:2px solid var(--navy);border-radius:5px;color:var(--navy);font-family:"Panfleta";font-size:20px;line-height:1;white-space:nowrap;transition:color .3s,border-color .3s,background .3s}
+.btn svg{width:20px;height:20px;transition:transform .3s}
+.btn:hover{color:var(--orange2);border-color:var(--orange2)}.btn:hover svg{transform:translateX(4px)}
+.btn.w{color:#F6F7F8;border-color:#F6F7F8}.btn.w:hover{color:var(--navy);border-color:var(--navy)}
+
+/* header */
+#hdr{position:fixed;left:0;right:0;top:0;height:82px;z-index:60;pointer-events:none}
+#hdr .st{height:82px}
+#hdr .hi{transition:opacity .25s,transform .25s;pointer-events:auto}
+#hdr.hide .hi{opacity:0;transform:translateY(-10px);pointer-events:none}
+#hdr .cta{display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 16px;background:var(--navy);color:#fff;border-radius:3px;font-family:"Panfleta";font-size:18px;transition:background .3s}
+#hdr .cta:hover{background:var(--orange)}
+.burger{pointer-events:auto;width:40px;height:40px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:4px 3px}
+.burger span{height:3.5px;border-radius:2px;background:#132F88}
+/* side menu */
+.veil{position:fixed;inset:0;z-index:65;background:rgba(12,35,99,.18);opacity:0;pointer-events:none;transition:opacity .4s}
+.menu{position:fixed;top:0;right:0;bottom:0;width:370px;z-index:70;background:#0F2E8F;padding:24px 30px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;transform:translateX(100%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.menu-open .menu{transform:none}.menu-open .veil{opacity:1;pointer-events:auto}
+.menu .x{background:none;border:0;cursor:pointer;width:30px;height:30px;position:relative;margin-bottom:34px}
+.menu .x:before,.menu .x:after{content:"";position:absolute;left:0;top:14px;width:30px;height:3px;background:var(--orange);border-radius:2px;transform:rotate(45deg)}.menu .x:after{transform:rotate(-45deg)}
+.menu nav{display:flex;flex-direction:column;gap:12px}.menu nav.n2{margin-top:44px}
+.menu nav a{font-family:"Stellar B";text-transform:uppercase;color:#fff;font-size:15px;transition:color .2s}.menu nav a:hover{color:var(--orange)}
+.menu nav a.cur{text-decoration:underline;text-underline-offset:4px}
+.menu .soc{display:flex;gap:12px;margin-top:20px}.menu .soc img{width:22px;height:22px;filter:brightness(0) saturate(100%) invert(56%) sepia(78%) saturate(2300%) hue-rotate(350deg) brightness(101%)}
+.menu .mscout{margin-top:18px;height:28px}
+.menu .mcta{margin-top:20px;display:flex;align-items:center;justify-content:space-between;width:210px;background:var(--orange);color:#fff;font-family:"Panfleta";font-size:15px;padding:13px 20px;border-radius:5px}.menu .mcta img{height:18px}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:90;background:#142F88;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .w{font-family:"Pangaia BI";color:var(--orange);font-size:110px;line-height:1.02;opacity:0;transform:translateY(24px);animation:iu .5s cubic-bezier(.3,1.3,.6,1) forwards}
+.intro .w1{margin-left:-40px}.intro .w2{margin-left:130px;animation-delay:.1s}.intro .w3{margin-left:260px;animation-delay:.2s}
+.intro p{font-family:"Stellar B";color:#fff;font-size:28px;line-height:1.5;text-align:center;margin:34px 0 0 110px;opacity:0;animation:iu .4s .3s forwards}
+@keyframes iu{to{opacity:1;transform:none}}
+
+/* hero */
+.hero{height:803px;overflow:hidden}
+.hero img{width:100%;height:803px;object-fit:cover;object-position:center top;opacity:0;animation:fi .3s .05s forwards}
+@keyframes fi{to{opacity:1}}
+
+/* value */
+.vtext{text-align:center;font-size:39px;line-height:46.8px;color:#000}
+.vtext .n{font-family:"Pangaia BI";color:#13386E}.vtext .o{font-family:"Pangaia BI";color:#F8713F}
+svg.ann{overflow:visible}
+
+/* photos */
+.pc{border-radius:10px;padding:10px}
+.pc img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+
+/* values + sticky scene */
+.values{height:2223px}
+.vcol{position:relative;width:1512px;margin:0 auto;height:2223px}
+.vhead{position:sticky;top:0;height:108px;z-index:6}
+.vhead h4{position:absolute;top:26px;font-family:"Stellar B";font-weight:400;font-size:39px;line-height:54.6px;letter-spacing:-.04em;white-space:nowrap}
+.gblock{position:sticky;top:0;height:675px;width:240px;margin-left:156px;z-index:2}
+.bblock{position:sticky;top:0;height:765px;width:1200px;margin-left:156px;z-index:3}
+.sblock{position:relative;height:675px;width:1200px;margin-left:156px;z-index:4}
+.pz img{width:100%;height:100%}
+
+/* spirit */
+.tile{border-radius:15px;overflow:hidden;display:flex;align-items:center;justify-content:center;height:250px}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{font-family:"Pangaia BI";font-size:40px;line-height:64px;letter-spacing:-.02em;text-align:center;color:#0C2363}
+
+/* method */
+.clip{overflow:hidden}
+.blob{position:absolute;width:245px;height:226px;background:#F4AC6E;border-radius:52% 48% 46% 54%/56% 52% 48% 44%}
+.st-t{font-family:"Stellar B";font-size:35px;line-height:49px;letter-spacing:-.02em;color:#142F88;text-align:center;text-transform:uppercase}
+.st-d{font-size:16px;line-height:25.6px;letter-spacing:-.02em;color:#0C2363;text-align:center}
+.snav{cursor:pointer;border:0;background:none}
+.down{width:35px;height:35px;border-radius:50%;background:var(--peri);display:flex;align-items:center;justify-content:center;transition:background .25s}
+.down:hover{background:var(--navy)}
+
+/* 3D slideshows */
+.ss{position:absolute;perspective:900px}
+.ss .it{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity;backface-visibility:visible}
+.wc{background:#fff;border-radius:15px;box-shadow:rgba(0,0,0,.2) 0 2px 50px -4px;height:100%;position:relative;transition:background .3s}
+.wc h5{position:absolute;left:40px;top:40px;width:320px;text-align:center;font-family:"Stellar B";font-weight:400;font-size:25px;line-height:35px;letter-spacing:-.02em;color:#FF781B;transition:color .3s}
+.wc img{position:absolute;left:40px;top:90px;width:320px;height:258px;object-fit:cover}
+.wc p{position:absolute;left:40px;top:363px;width:320px;font-size:16px;line-height:25.6px;letter-spacing:-.02em;color:#111;transition:color .3s}
+.it.c .wc:hover{background:#FF781C}.it.c .wc:hover h5,.it.c .wc:hover p{color:#fff}
+.arrow{width:40px;height:40px;border-radius:50%;background:var(--peri);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s;z-index:10}
+.arrow:hover{background:var(--navy)}.arrow img{width:18px}
+.dots{display:flex;gap:10px;padding:5px 10px;border-radius:20px}
+.dots span{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.5;transition:opacity .3s;cursor:pointer}.dots span.on{opacity:1}
+.tc{background:#fff;border-radius:10px;height:100%;padding:30px;display:flex;flex-direction:column;justify-content:center}
+.tc .q{width:60px;height:60px;margin-bottom:14px}
+.tc p{font-size:16px;line-height:19.2px;color:#000;width:370px}
+.tc .n{font-family:"Stellar B";font-size:20px;line-height:24px;color:#FF781C;text-transform:uppercase;margin-top:22px}
+.tc .r{font-family:"Stellar B";font-size:20px;line-height:24px;color:#1945B3}
+.tc .c{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:19.2px;color:#082D8B}
+
+/* tickers */
+.tk{position:absolute;left:0;right:0;overflow:hidden}
+.tk .tr{display:flex;width:max-content;align-items:flex-end;height:100%;animation:tk linear infinite}
+.tk:hover .tr{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.pl{width:224px;height:350px;margin-right:10px;border-radius:10px;overflow:hidden;background:#fff;flex:none;display:flex;flex-direction:column;transition:height .35s cubic-bezier(.3,1.2,.6,1)}
+.pl img{width:224px;height:350px;object-fit:cover;flex:none}
+.pl .cap{order:2;text-align:right;padding:10px 12px 0;line-height:1.25}
+.pl .cap b{display:block;font-family:"Stellar B";font-weight:400;color:#FF781C;font-size:16px}
+.pl .cap span{display:block;font-size:14px;color:#142F88}
+.pl:hover{height:430px}
+.cm{width:325px;margin-right:50px;flex:none;display:flex;justify-content:center;align-items:flex-end;height:100%}
+.cm .card{width:241px;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(12,35,99,.10);transition:width .35s cubic-bezier(.3,1.2,.6,1)}
+.cm .card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cm:hover .card{width:325px}
+
+/* resources */
+.rb{border-radius:5px;box-shadow:rgba(0,0,0,.32) 0 4px 5px 0;color:#fff;height:300px}
+.rb h3{position:absolute;left:130px;top:38px;width:381px;font-family:"Stellar B";font-weight:400;font-size:32px;line-height:32px;text-transform:uppercase}
+.rb p{position:absolute;left:130px;top:122px;width:381px;font-size:20px;line-height:28px}
+.rb img{position:absolute;left:20px;top:102px;width:80px;height:96px}
+.voir{height:300px;border:2px solid;border-radius:5px;display:flex;flex-direction:column;align-items:center;transition:background .25s,color .25s}
+.voir svg{margin-top:115px;width:20px;height:23px}.voir svg path{fill:currentColor}
+.voir span{font-family:"Panfleta";font-size:22px;writing-mode:vertical-rl;transform:rotate(180deg);margin-top:16px;line-height:1}
+.voir.b{color:#2A5DDC}.voir.o{color:#FF781B}
+.voir.b:hover{background:#142F88;border-color:#142F88;color:#F6F7F8}.voir.o:hover{background:#FF781B;color:#fff}
+
+/* footer */
+.fl{font-size:16px;line-height:25.6px;letter-spacing:-.02em;color:#111}
+.fl:hover{color:var(--orange)}
+.lang{font-family:Inter,system-ui;font-size:12px;background:#ECECEC;border-radius:6px;padding:6px 10px;color:#111}
+
+/* cookie */
+.cookie{position:fixed;right:22px;bottom:22px;z-index:95;background:#fff;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);padding:14px 16px;display:flex;align-items:center;gap:14px;max-width:390px;font-family:Inter,system-ui,sans-serif;font-size:12.5px;line-height:1.35;zoom:calc(1/var(--z,1))}
+.cookie button{background:#F2F2F2;border:0;border-radius:6px;padding:8px 12px;font-size:12.5px;cursor:pointer}.cookie button.acc{background:var(--navy);color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}[data-a]{opacity:1!important;transform:none!important}}
+.steptrack>div{transition:opacity .35s}.steptrack>div.off{opacity:0;pointer-events:none}
+
+/* ===== responsive layouts (Framer breakpoints: ≥1200 desktop · 810–1199 tablet · <810 phone) ===== */
+.lay{position:relative;margin:0 auto;display:none}
+.L-d{width:100%}
+.H-d,.H-t,.H-p,.I-d,.I-t,.I-p{display:none!important}
+@media (min-width:1200px){.L-d{display:block}.H-d,.I-d{display:block!important}}
+@media (min-width:810px) and (max-width:1199.98px){.L-t{display:block}.H-t,.I-t{display:block!important}}
+@media (max-width:809.98px){.L-p{display:block}.H-p,.I-p{display:block!important}}
+.lay .ab{position:absolute}
+.tx{white-space:normal;word-wrap:break-word}
+.tx span{font-family:inherit}
+a.hit{display:block;z-index:5}
+.lay .btn{z-index:4}
+.grp{z-index:1}
+button.lang{border:0;cursor:pointer;font-family:Inter,system-ui,sans-serif;font-size:13px;background:#EEEEEE;border-radius:10px;color:#111}
+a.lang{display:flex;align-items:center;justify-content:center}
+.vpager{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border-radius:50px;background:#91AAF6}
+.vpager span{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.55;cursor:pointer;transition:opacity .3s}.vpager span.on{opacity:1}
+.tk.big .cm{width:325px;margin-right:30px}.tk.big .cm .card{width:325px}
+.tk.big:hover .tr{animation-play-state:running}
+.L-p .pl:hover,.L-p .cm:hover .card{height:auto}
+.why-ss .wc{position:absolute;left:0;top:0}
+.t-ss .tc{width:100%}
+.svgw svg{width:100%;height:100%;overflow:visible;display:block}
+/* header variants */
+#hdr .H-t,#hdr .H-p{position:relative;margin:0 auto;height:82px}
+/* intro (blue overlay with blur-in letters) */
+.intro{display:block!important;background:rgba(20,47,136,.95)}
+.intro .st{position:relative;margin:0 auto}
+.iw{font-family:"Pangaia BI";color:#FF781B;white-space:nowrap}
+.lt{display:inline-block;opacity:0;filter:blur(14px);animation:lt .5s ease forwards}
+@keyframes lt{to{opacity:1;filter:blur(0)}}
+.isub{font-family:"Stellar B";color:#fff;text-align:center;opacity:0;filter:blur(10px);animation:lt .6s 1.15s ease forwards}
+.ityp{display:inline-block;opacity:0;filter:blur(10px);animation:lt .6s 1.6s ease forwards}
+/* cookie bar */
+.cookie{position:fixed;left:0;right:0;bottom:0;top:auto;max-width:none;z-index:95;background:#111;color:#fff;border-radius:0;box-shadow:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:12px 16px;font-family:Inter,system-ui,sans-serif;font-size:13px;zoom:calc(1/var(--z,1))}
+.cookie button{background:transparent;color:#fff;border:1px solid #fff;border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer}
+.cookie button.acc{background:#fff;color:#111}
+.menu .mlang{margin-top:16px;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;font-size:13px;padding:6px 12px;border-radius:6px}
+@media (max-width:809.98px){.menu{width:100%}}
+.tc.sm{padding:22px}.tc.sm p{width:auto;font-size:14.5px}.tc.sm .q{width:48px;height:48px;margin-bottom:10px}.tc.sm .n,.tc.sm .r{font-size:17px}.tc.sm .c{font-size:14px}
+/* interior pages */
+.lim{position:absolute;top:0;width:12px;text-align:center}
+.lay .btn.o{color:#FF781C;border-color:#FF781C}
+.lay a.lang.pill{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;color:#111;background:#EEEEEE;border-radius:10px;padding:0 0 0 22px;z-index:3}
+.lay a.lang.pill+.svgw,.lay .svgw{pointer-events:none}
+.lay .svgw{z-index:4}
+.lay .grp{z-index:auto}
+.lay .hv{z-index:2}
+.lay .hv .hn,.lay .hv .hh{position:absolute;inset:0;transition:opacity .35s ease}
+.lay .hv .hh{opacity:0;pointer-events:none}
+.lay .hv:hover .hh{opacity:1}.lay .hv:hover .hn{opacity:0}
+.lay .hv:hover{z-index:6}
+.lay .lottie{z-index:1;pointer-events:none}
+.lay .lottie svg{display:block}
+.np-ss .npc{position:relative}
+.np-ss .it{transform-style:flat}
+.npc-track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;box-sizing:border-box;z-index:3}
+.npc-track::-webkit-scrollbar{display:none}
+.faq{z-index:3}
+.faq .fqi{position:absolute;transition:top .35s cubic-bezier(.3,1,.5,1)}
+.faq .fqq{position:absolute;inset:0;cursor:pointer}
+.faq .fqa{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none;transition:opacity .3s}
+.faq .fqi.open .fqa{opacity:1;pointer-events:auto}
+.faq .fqq .bx{transition:transform .3s}
+.lay>*{transition:translate .35s cubic-bezier(.3,1,.5,1)}
+.pl.pl2 .cap{padding:9px 10px 0}
+.pl.pl2 .cap b{font-size:20px;line-height:24px}
+.pl.pl2 .cap span{font-size:16px;line-height:19px}
+.faq .fqi.open .fqq .bx{transform:rotate(90deg)!important}
+.lay .arrow.img{background:none;border-radius:0}.lay .arrow.img img{width:100%;height:100%}.lay .arrow.img:hover{background:none;opacity:.8}
+.faq .fqi.open .fqq .tx{color:#FF781C!important}
+.cc-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;box-sizing:border-box;z-index:3}
+.cc-track::-webkit-scrollbar{display:none}
+.cc-track .cci{flex:none;position:relative;scroll-snap-align:start}
+#hdr .hbar{position:absolute;left:0;top:0;width:390px;height:68px;background:#FAF9F6}
+.lay{overflow-x:clip}
+.rs-ss{overflow:hidden;z-index:3}
+.rs-ss .rsi{position:absolute;left:var(--cl);top:20px;transition:transform .6s cubic-bezier(.3,1.1,.55,1)}
+
+.igwall{display:flex;flex-direction:column;background:#fff;overflow:hidden;color:#142F88;text-decoration:none}
+.igwall .igh{display:flex;align-items:center;gap:10px;padding:14px 16px;font-family:"Stellar B";font-size:18px}
+.igwall .igh img{width:22px;height:30px}
+.igwall .igg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:3px;min-height:0}
+.igwall .igg img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.igwall:hover .igg img{opacity:.85}
+
+
+body.art{background:#FAF9F6}
+.artw{max-width:780px;margin:0 auto;padding:150px 24px 40px;color:#111;font-family:"Stellar R",sans-serif}
+.crumb{font-size:14px;color:#5b6170;margin-bottom:22px}.crumb a{color:#142F88}.crumb span{margin:0 6px}
+.tag{display:inline-block;font-family:"Stellar B";font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#FF781C;border:1.5px solid #FF781C;border-radius:30px;padding:5px 12px;margin-bottom:16px}
+.artw h1{font-family:"Stellar B";font-weight:400;color:#142F88;font-size:42px;line-height:1.12;text-transform:uppercase;margin:0 0 16px}
+.meta{font-size:15px;color:#5b6170;margin-bottom:26px}
+.hero{width:100%;height:420px;object-fit:cover;object-position:50% 22%;border-radius:14px;margin-bottom:30px;display:block}
+.quick{background:#fff;border-left:5px solid #FF781C;border-radius:10px;padding:20px 24px;margin:0 0 36px;box-shadow:0 6px 30px rgba(12,35,99,.07)}
+.quick b{display:block;font-family:"Panfleta";font-weight:400;color:#FF781C;font-size:17px;letter-spacing:.03em;margin-bottom:6px}
+.quick p{margin:0;font-size:19px;line-height:1.55}
+.artw h2{font-family:"Stellar B";font-weight:400;color:#142F88;font-size:26px;line-height:1.25;margin:40px 0 12px}
+.artw p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.artw p.ans{font-family:"Stellar B";color:#142F88}
+.herog{display:flex;gap:8px;overflow:hidden}.herog img{flex:1;min-width:0;height:100%;object-fit:cover;object-position:50% 25%;border-radius:10px}
+body.art #hdr>.st{background:#FAF9F6;box-shadow:0 1px 0 rgba(20,47,136,.08)}
+.artw .tw{overflow-x:auto;margin:18px 0}.artw table{border-collapse:collapse;width:100%;font-size:15px}.artw th{background:#142F88;color:#fff;text-align:left;padding:8px 10px;font-weight:600}.artw td{padding:8px 10px;border-bottom:1px solid #dde3f0}.artw tr:nth-child(even) td{background:#f5f7fc}
+.artw ul{margin:0 0 18px;padding-left:0;list-style:none}.artw li{position:relative;padding-left:22px;font-size:18px;line-height:1.6;margin-bottom:8px}
+.artw li:before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:#FF781C}
+.faq2{margin-top:44px}.faq2 details{background:#fff;border-radius:10px;margin-bottom:10px;box-shadow:0 4px 20px rgba(12,35,99,.06)}
+.faq2 summary{cursor:pointer;list-style:none;padding:16px 46px 16px 20px;font-family:"Stellar B";color:#142F88;font-size:18px;position:relative}
+.faq2 summary::-webkit-details-marker{display:none}
+.faq2 summary:after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2.5px solid #142F88;border-bottom:2.5px solid #142F88;transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.faq2 details[open] summary{color:#FF781C}.faq2 details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+.faq2 details p{padding:0 20px 18px;margin:0}
+.src{margin-top:36px;font-size:15px;color:#5b6170}.src ol{padding-left:20px;margin:8px 0}.src li{font-size:15px;padding-left:0}.src li:before{display:none}.src a{color:#142F88;word-break:break-word}
+.author{display:flex;gap:16px;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid #e3e1db;font-size:15px;color:#5b6170}
+.author b{display:block;color:#142F88;font-family:"Stellar B";font-weight:400;font-size:17px}
+.cta2{background:#142F88;color:#fff;border-radius:16px;padding:34px 30px;margin:46px 0 10px;text-align:center}
+.cta2 h2{color:#fff;margin:0 0 10px;font-size:26px}.cta2 p{color:#e9ecf7;font-size:17px;margin:0 auto 22px;max-width:520px}
+.cta2 a{display:inline-flex;align-items:center;gap:12px;border:2px solid #fff;border-radius:5px;color:#fff;font-family:"Panfleta";font-size:18px;padding:13px 22px;transition:background .25s,color .25s}
+.cta2 a:hover{background:#fff;color:#142F88}.cta2 a svg{width:18px;height:18px}
+.more{max-width:1100px;margin:30px auto 0;padding:0 24px 70px}.more h2{font-family:"Stellar B";font-weight:400;color:#142F88;font-size:24px;text-transform:uppercase;margin:0 0 18px}
+.more .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more a{display:block;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(12,35,99,.07);transition:transform .25s}
+.more a:hover{transform:translateY(-4px)}.more img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.more span{display:block;padding:14px 16px 18px;font-family:"Stellar B";color:#142F88;font-size:16px;line-height:1.3;text-transform:uppercase}
+.foot2{background:#FAF9F6;border-top:1px solid #e3e1db;padding:36px 24px 46px;font-family:"Stellar R";font-size:14px;color:#5b6170}
+.foot2 .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-start;justify-content:space-between}
+.foot2 img{width:120px}.foot2 p{max-width:340px;margin:10px 0 0;line-height:1.5}.foot2 nav{display:flex;flex-direction:column;gap:7px}.foot2 a{color:#142F88}
+.foot2 .lang{display:inline-block;background:#EEEEEE;border-radius:10px;padding:8px 14px;color:#111;font-family:InterF,Inter,sans-serif;font-size:12px;font-weight:600}
+@media (max-width:809.98px){.artw{padding-top:110px}.artw h1{font-size:30px}.artw h2{font-size:22px}.artw p,.artw li{font-size:17px}.quick p{font-size:17px}.hero{height:230px}.more .g{grid-template-columns:1fr}}
+.artw p a,.artw li a,.quick a,details a{color:#142F88;text-decoration:underline;text-underline-offset:2px}.artw p a:hover,.artw li a:hover{color:#FF781B}
+
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Comment lire Scoreboard (Clippd), le site des classements du golf universitaire", "description": "Classements, fiches joueurs, résultats d’équipe, live scoring : comment utiliser Scoreboard by Clippd pour évaluer une équipe, estimer son temps de jeu et suivre un joueur en université américaine.", "inLanguage": "fr", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://usathleticperformance.com/assets/img/Tw9UUdLNVsoLGQhGJ3IiiUJZ9E.jpg", "mainEntityOfPage": "https://usathleticperformance.com/blog/lire-scoreboard-clippd", "author": {"@type": "Person", "name": "Nicolas Paviet", "jobTitle": "Fondateur d’US Athletic Performance, ancien joueur de Roosevelt University", "url": "https://usathleticperformance.com/a-propos"}, "publisher": {"@type": "Organization", "name": "US Athletic Performance", "url": "https://usathleticperformance.com/", "logo": {"@type": "ImageObject", "url": "https://usathleticperformance.com/assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu’est-ce que Scoreboard ?", "acceptedAnswer": {"@type": "Answer", "text": "Le site qui publie les scores, les résultats et les classements officiels du golf universitaire, pour toutes les divisions. Il est gratuit, sur le web et en application."}}, {"@type": "Question", "name": "Comment sont calculés les classements ?", "acceptedAnswer": {"@type": "Answer", "text": "Par des points, calculés à partir des coups gagnés ou perdus sur le champ de chaque tournoi. Battre des adversaires forts rapporte plus."}}, {"@type": "Question", "name": "Comment évaluer une équipe que vous visez ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans Rankings, choisissez la division et le genre : vous voyez le rang de l’équipe. Dans Teams & Players, ouvrez l’équipe pour voir son effectif et ses résultats."}}, {"@type": "Question", "name": "Comment lire une fiche joueur ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle affiche la division, l’année d’étude, le classement national et le calendrier, avec chaque résultat de tournoi."}}, {"@type": "Question", "name": "Comment suivre un tournoi en direct ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans Tournaments, ouvrez le tournoi : vous avez le classement par équipe, le classement individuel et les scores trou par trou."}}, {"@type": "Question", "name": "Et pour suivre tous les joueurs USAP ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous reprenons les données de Scoreboard sur notre carte et notre page « story », avec le classement français de chaque joueur."}}, {"@type": "Question", "name": "Scoreboard est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le site et l’application sont gratuits."}}, {"@type": "Question", "name": "Pourquoi le classement de mon enfant a-t-il baissé alors qu’il joue mieux ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que le classement dépend aussi du niveau des tournois et des adversaires. Sur peu de tournois, il varie beaucoup : la moyenne de score est un meilleur indicateur en début de saison."}}, {"@type": "Question", "name": "Les tournois juniors français apparaissent-ils sur Scoreboard ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Scoreboard ne couvre que le golf universitaire américain."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://usathleticperformance.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://usathleticperformance.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Comment lire Scoreboard (Clippd), le site des classements du golf universitaire", "item": "https://usathleticperformance.com/blog/lire-scoreboard-clippd"}]}]}</script>
+<style>.langtg{display:flex;gap:2px;padding:3px;border-radius:20px;background:#EEEEEE;font-family:InterF,Inter,sans-serif;font-size:12px;font-weight:600;text-decoration:none;pointer-events:auto}.langtg span{padding:5px 9px;border-radius:16px;color:#142F88}.langtg span.on{background:#142F88;color:#fff}</style></head>
+<body class="art">
+<header id="hdr"><div class="st H-d"><a class="ab hi langtg" href="../en/blog/lire-scoreboard-clippd.html" aria-label="English version" style="left:985px;top:26px"><span class="on">FR</span><span>EN</span></a>
+  <a class="ab hi" href="../index.html" style="left:56px;top:17px"><img src="../assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg" alt="US Athletic Performance" style="width:120px;height:48px"></a>
+  <a class="ab hi" href="https://scout.usathleticperformance.com" target="_blank" rel="noopener" style="left:1078px;top:25px"><img src="../assets/img/HMhzzDmVuSylXXs4748owbhw0.svg" alt="SCOUT" style="width:105px;height:32px"></a>
+  <a class="ab hi cta" href="#nous-contacter" data-x="cmodal" style="left:1194px;top:21px;width:211px;height:40px">PRENDRE CONTACT <img src="../assets/img/jVRMMFFtehwaJz0y16XCBARM.svg" alt="" style="width:22px"></a>
+  <button class="ab burger" data-x="burger" aria-label="Menu" style="left:1416px;top:21px"><span></span><span></span><span></span></button>
+</div><div class="st H-t" style="width:834px"><a class="ab hi langtg" href="../en/blog/lire-scoreboard-clippd.html" aria-label="English version" style="left:404px;top:20px"><span class="on">FR</span><span>EN</span></a><a class="ab hi" href="../index.html" style="left:10px;top:10px"><img src="../assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg" alt="US Athletic Performance" style="width:120px;height:48px"></a><a class="ab hi" href="https://scout.usathleticperformance.com" target="_blank" rel="noopener" style="left:492px;top:19px"><img src="../assets/img/HMhzzDmVuSylXXs4748owbhw0.svg" alt="SCOUT" style="width:100px;height:30px"></a><a class="ab hi cta" href="#nous-contacter" data-x="cmodal" style="left:603px;top:14px;width:170px;height:40px;font-size:14px;border-radius:5px;padding:0 12px">PRENDRE CONTACT <img src="../assets/img/jVRMMFFtehwaJz0y16XCBARM.svg" alt="" style="width:18px"></a><button class="ab burger" data-x="burger" aria-label="Menu" style="left:784px;top:14px"><span></span><span></span><span></span></button></div><div class="st H-p" style="width:390px"><div class="hbar"></div><a class="ab hi langtg" href="../en/blog/lire-scoreboard-clippd.html" aria-label="English version" style="left:246px;top:22px"><span class="on">FR</span><span>EN</span></a><button class="ab burger" data-x="burger" aria-label="Menu" style="left:334px;top:18px;pointer-events:auto"><span></span><span></span><span></span></button><a class="ab hi" href="../index.html" style="left:10px;top:10px"><img src="../assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg" alt="US Athletic Performance" style="width:120px;height:48px"></a></div></header>
+<div class="veil" data-x="veil"></div><aside class="menu" aria-label="Menu"><button class="x" data-x="close" aria-label="Close"></button><nav><a href="../index.html#top">Accueil</a><a href="../a-propos.html">À propos</a><a href="../notre-processus.html">Notre méthode</a><a href="https://map.usathleticperformance.com/#tab-us" target="_blank" rel="noopener">Nos joueurs aux États-Unis</a><a href="https://map.usathleticperformance.com/#committed" target="_blank" rel="noopener">Nos joueurs committed</a><a href="https://review.usathleticperformance.com/" target="_blank" rel="noopener">Nos témoignages</a></nav><nav class="n2"><a href="../contact.html">Contact</a><a href="../ressources.html">Ressources</a><a class="cur" href="../blog.html">Blog</a><a href="../faqs.html">FAQ</a></nav><div class="soc"><a href="https://www.linkedin.com/in/nicolas-paviet-5834a1150/" target="_blank" rel="noopener"><img src="../assets/img/ZFjEqqj9EG3cptBd4ONrlDV7jZY.svg" alt="LinkedIn"></a><a href="https://www.instagram.com/us_athletic_performance/" target="_blank" rel="noopener"><img src="../assets/img/P1LgVPqRGMJ2AcdESl0OdaiiU.svg" alt="Instagram"></a></div><a href="https://scout.usathleticperformance.com" target="_blank" rel="noopener"><img class="mscout" src="../assets/img/3QQ5pJZCwtAj0CCj427sxqHILSY.svg" alt="SCOUT"></a><a class="mcta" href="#nous-contacter" data-x="cmodal">PRENDRE CONTACT <img src="../assets/img/jVRMMFFtehwaJz0y16XCBARM.svg" alt=""></a><a class="mlang" href="../en/blog/lire-scoreboard-clippd.html">🌐 English</a></aside>
+<main class="artw" id="top"><div class="crumb"><a href="../index.html">Accueil</a><span>›</span><a href="../blog.html">Blog</a></div><div class="tag">Nos joueurs et nos outils</div><h1>Comment lire Scoreboard (Clippd), le site des classements du golf universitaire</h1><div class="meta">Par Nicolas Paviet · Mis à jour le 1 décembre 2026 · 3 min de lecture</div><img class="hero" src="../assets/img/Tw9UUdLNVsoLGQhGJ3IiiUJZ9E.jpg" alt=""><div class="quick"><b>En bref</b><p>Scoreboard by Clippd est le site officiel des résultats et des classements du golf universitaire américain, pour la NCAA, la NAIA et la NJCAA. C’est l’outil que j’utilise le plus pour choisir une équipe : on y voit le classement de chaque équipe, les moyennes de chaque joueur et tous les résultats de tournoi. Voici comment s’en servir pour son propre projet.</p></div><h2>Qu’est-ce que Scoreboard ?</h2><p class="ans">Le site qui publie les scores, les résultats et les classements officiels du golf universitaire, pour toutes les divisions. Il est gratuit, sur le web et en application.</p><p>Depuis 2023, c’est Clippd qui publie les classements nationaux pour le compte de la NCAA, selon une méthode conçue par Mark Broadie, le professeur à l’origine des statistiques « strokes gained ». Les classements sont mis à jour chaque semaine. Le menu principal est simple : Tournaments, Rankings, Teams &amp; Players.</p><h2>Comment sont calculés les classements ?</h2><p class="ans">Par des points, calculés à partir des coups gagnés ou perdus sur le champ de chaque tournoi. Battre des adversaires forts rapporte plus.</p><p>Le classement utilise une moyenne de points, pas un total : jouer plus de tournois ne fait pas monter. Chaque division a son propre classement, et il faut un nombre minimum de tours pour y apparaître, qui augmente au fil de la saison. C’est pour ça qu’un classement de novembre bouge beaucoup : il repose sur peu de tournois, comme je l’explique dans notre <a href="../blog/bilan-automne-2026-joueurs-usap.html">bilan de l’automne</a>.</p><h2>Comment évaluer une équipe que vous visez ?</h2><p class="ans">Dans Rankings, choisissez la division et le genre : vous voyez le rang de l’équipe. Dans Teams &amp; Players, ouvrez l’équipe pour voir son effectif et ses résultats.</p><ul><li>Regardez le classement de l’équipe sur deux ou trois saisons, pas seulement cette année.</li><li>Ouvrez la fiche de chaque joueur : sa moyenne de score et son classement individuel.</li><li>Repérez les seniors : ils partiront, et libéreront des places l’année de votre arrivée.</li><li>Regardez le calendrier : le niveau des tournois joués dit beaucoup du programme.</li></ul><p>Le réflexe à avoir : comparer sa propre moyenne en tournoi à celles des 5 premiers de l’équipe. Si elle s’y situe, le temps de jeu est réaliste. Si elle est loin derrière, il faut se poser la question, même si l’équipe fait rêver.</p><h2>Comment lire une fiche joueur ?</h2><p class="ans">Elle affiche la division, l’année d’étude, le classement national et le calendrier, avec chaque résultat de tournoi.</p><p>Pour un parent, c’est le meilleur moyen de suivre son enfant pendant la saison : les résultats tombent tour après tour, avec un live scoring pendant les tournois. C’est aussi là que les coachs vont vérifier les résultats des joueurs qu’ils recrutent, en université comme lors d’un transfert.</p><h2>Comment suivre un tournoi en direct ?</h2><p class="ans">Dans Tournaments, ouvrez le tournoi : vous avez le classement par équipe, le classement individuel et les scores trou par trou.</p><p>Scoreboard donne aussi des statistiques sur les trous les plus difficiles. Pour un joueur qui prépare son recrutement, regarder un tournoi d’une équipe visée, c’est comprendre le niveau réel du golf universitaire : des scores de 70 à 75 sur des parcours longs, trois tours en deux jours.</p><h2>Et pour suivre tous les joueurs USAP ?</h2><p class="ans">Nous reprenons les données de Scoreboard sur notre carte et notre page « story », avec le classement français de chaque joueur.</p><p>Une fois par mois pendant la saison, nous synchronisons les classements Scoreboard de nos joueurs. Tout est expliqué dans <a href="../blog/carte-story-joueurs-usap.html">l’article sur notre carte et notre story</a>.</p><section class="faq2"><h2>Questions fréquentes</h2><details><summary>Scoreboard est-il gratuit ?</summary><p>Oui, le site et l’application sont gratuits.</p></details><details><summary>Pourquoi le classement de mon enfant a-t-il baissé alors qu’il joue mieux ?</summary><p>Parce que le classement dépend aussi du niveau des tournois et des adversaires. Sur peu de tournois, il varie beaucoup : la moyenne de score est un meilleur indicateur en début de saison.</p></details><details><summary>Les tournois juniors français apparaissent-ils sur Scoreboard ?</summary><p>Non. Scoreboard ne couvre que le golf universitaire américain.</p></details></section><div class="src"><b>Sources</b><ol><li><a href="https://scoreboard.clippd.com/" target="_blank" rel="noopener">Scoreboard by Clippd</a></li><li><a href="https://help.scoreboard.clippd.com/en/articles/10001547-rankings-faqs" target="_blank" rel="noopener">Scoreboard — Rankings FAQs</a></li></ol></div><div class="author"><img src="../assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg" alt="" style="width:96px"><div><b>Nicolas Paviet</b>Fondateur d’US Athletic Performance, ancien joueur de Roosevelt University</div></div><div class="cta2"><h2>Un projet golf-études aux États-Unis ?</h2><p>Nos conseillers, anciens athlètes universitaires, répondent à vos questions et vous accompagnent à chaque étape.</p><a href="#nous-contacter" data-x="cmodal">PRENDRE CONTACT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></main><section class="more"><h2>À lire aussi</h2><div class="g"><a href="../blog/niveau-golf-par-division.html"><img src="../assets/img/RhYvChbTWAc7GVjeIazQQ8xyQ4.jpg" alt="" loading="lazy"><span>Quel niveau de golf pour quelle division universitaire ?</span></a><a href="../blog/choisir-son-universite.html"><img src="../assets/img/3teVisjBPwrdf93rRipFcVkaLk.jpg" alt="" loading="lazy"><span>Comment choisir son université aux États-Unis quand on est golfeur ?</span></a><a href="../blog/carte-story-joueurs-usap.html"><img src="../assets/img/Y5LiXgfvyZ0w4PJIlvR3dEMh0s8.jpg" alt="" loading="lazy"><span>Notre carte et notre « story » : où jouent nos joueurs, et à quel niveau ils ont signé</span></a></div></section><footer class="foot2"><div class="in"><div><img src="../assets/img/E7S8PxFZgUwDK7vDNegmavlkjY.svg" alt="US Athletic Performance"><p>US Athletic Performance accompagne les golfeurs français et européens vers les universités américaines. Partenaire officiel de la Fédération française de golf.</p></div><nav><a href="../index.html">Accueil</a><a href="../a-propos.html">À propos</a><a href="../notre-processus.html">Notre méthode</a><a href="../faqs.html">FAQ</a><a href="../contact.html">Contact</a></nav><nav><a href="../blog.html">Blog</a><a href="../ressources.html">Ressources</a><a href="../mentions-legales.html">Mentions légales</a><a href="../politique-de-confidentialite.html">Politique de confidentialité</a></nav><div><a class="lang" href="../en/blog/lire-scoreboard-clippd.html">🌐 English</a><p>© 2026 US Athletic Performance</p></div></div></footer>
+
+<script>(function(){const h=document.getElementById("hdr");const W=()=>innerWidth;const Zf=()=>{const w=W();const z=w>=1200?Math.min(1,w/1512):w>=810?w/834:w/390;document.documentElement.style.setProperty("--z",z)};Zf();addEventListener("resize",Zf);addEventListener("scroll",()=>h.classList.toggle("hide",W()>=810&&scrollY>8),{passive:true});const tog=v=>document.body.classList.toggle("menu-open",v);document.querySelectorAll("[data-x=burger]").forEach(b=>b.onclick=()=>tog(true));document.querySelectorAll("[data-x=close],[data-x=veil]").forEach(b=>b.onclick=()=>tog(false));const ck=document.getElementById("cookie");let s=null;try{s=localStorage.getItem("usap-cookies")}catch(e){}if(s)ck&&ck.remove();else document.querySelectorAll("[data-x=cacc],[data-x=cref]").forEach(b=>b.onclick=()=>{try{localStorage.setItem("usap-cookies",b.dataset.x)}catch(e){}ck&&ck.remove()});})();</script>
+<div id="cmodal" role="dialog" aria-modal="true" aria-label="Nous contacter" style="position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;background:rgba(12,35,99,.45);padding:20px"><div style="background:#FAF9F6;border-radius:16px;max-width:420px;width:100%;padding:28px 26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);font-family:'Stellar R',sans-serif;color:#111;position:relative"><button data-x="cmclose" aria-label="Fermer" style="position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;line-height:1;color:#142F88;cursor:pointer">×</button><div style="font-family:'Stellar B';font-size:26px;color:#142F88;text-transform:uppercase;margin-bottom:6px">Nous contacter</div><p style="margin:0 0 20px;font-size:16px;line-height:1.5">Choisissez comment vous souhaitez nous joindre.</p><a href="https://wa.me/18722790009" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#25D366;color:#fff;border-radius:10px;padding:14px 18px;margin-bottom:12px;text-decoration:none;font-family:'Stellar B';font-size:18px;flex-wrap:wrap"><b style='font-weight:400;white-space:nowrap'>WhatsApp</b></a><a href="mailto:nicolas@usathleticperformance.com" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#142F88;color:#fff;border-radius:10px;padding:14px 18px;text-decoration:none;font-family:'Stellar B';font-size:18px;flex-wrap:wrap"><b style='font-weight:400;white-space:nowrap'>E-mail</b><span style="font-family:'Stellar R';font-size:13px;word-break:break-all">nicolas@usathleticperformance.com</span></a></div></div><script>(function(){const m=document.getElementById("cmodal");const o=v=>{m.style.display=v?"flex":"none";document.body.style.overflow=v?"hidden":""};document.addEventListener("click",e=>{const a=e.target.closest("[data-x=cmodal]");if(a){e.preventDefault();o(1);return}if(e.target===m||e.target.closest("[data-x=cmclose]"))o(0)});document.addEventListener("keydown",e=>{if(e.key==="Escape")o(0)})})();</script></body>
+</html>
