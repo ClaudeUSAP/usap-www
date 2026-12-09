@@ -300,6 +300,9 @@ body.art #hdr>.st{background:#FAF9F6;box-shadow:0 1px 0 rgba(20,47,136,.08)}
 html,body{overflow-x:clip}
 .btn{box-sizing:border-box}
 .tk.paused .tr{animation-play-state:paused!important}
+@media (hover:none){.tk:hover .tr{animation-play-state:running}}
+.tkbtn{position:absolute;right:14px;top:10px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,47,136,.85);color:#fff;font:700 15px/38px InterF,sans-serif;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:0}
+.tkbtn:hover{background:#FF781C}
 .cci.hasinfo{cursor:pointer}
 .cci .mi{position:absolute;inset:0;border-radius:10px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 .cci.open .mi{opacity:1;pointer-events:auto}
@@ -332,7 +335,7 @@ function dots(){document.querySelectorAll('[data-x=npdots]').forEach(d=>{const t
   const b=t.offsetTop+t.offsetHeight;if(d.offsetTop<b+8)d.style.top=(b+12)+'px'})}
 /* cartes histoire / agents : infos au toucher (copiées de la version ordinateur) */
 function info(){const hv=[...document.querySelectorAll('.lay.L-d .hv')];if(!hv.length)return;
-  const key=e=>(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
+  const key=e=>(e.textContent||'').normalize('NFC').toUpperCase().replace(/\s+/g,' ').trim().slice(0,40);
   const map=new Map();hv.forEach(h=>{const n=h.querySelector('.hn'),i=h.querySelector('.hh');if(n&&i)map.set(key(n),{h,i})});
   document.querySelectorAll('.lay:not(.L-d) .cci').forEach(c=>{if(c.__mi)return;const m=map.get(key(c));if(!m)return;c.__mi=1;
     const W=m.h.offsetWidth||parseFloat(m.h.style.width),H=m.h.offsetHeight||parseFloat(m.h.style.height);
@@ -347,7 +350,13 @@ function info(){const hv=[...document.querySelectorAll('.lay.L-d .hv')];if(!hv.l
   /* ordinateur / tablette : un clic ouvre aussi (pas seulement le survol) */
   document.querySelectorAll('.lay .hv').forEach(h=>{if(h.__c)return;h.__c=1;h.addEventListener('click',e=>{if(e.target.closest('a'))return;h.classList.toggle('open')})})}
 /* bandeaux défilants : un toucher met en pause / relance */
-function ticks(){document.querySelectorAll('.tk').forEach(t=>{if(t.__p)return;t.__p=1;t.addEventListener('click',e=>{if(e.target.closest('a'))return;t.classList.toggle('paused')})})}
+function ticks(){const fr=document.documentElement.lang!=='en';document.querySelectorAll('.tk').forEach(t=>{if(t.__p)return;t.__p=1;
+  const b=document.createElement('button');b.type='button';b.className='tkbtn';
+  const upd=()=>{const p=t.classList.contains('paused');b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?(fr?'Relancer le défilement':'Resume scrolling'):(fr?'Mettre en pause':'Pause scrolling'))};
+  upd();t.appendChild(b);
+  const tog=()=>{t.classList.toggle('paused');upd()};
+  b.addEventListener('click',e=>{e.stopPropagation();tog()});
+  t.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tog()})})}
 /* téléphone : on resserre les grands blancs verticaux entre deux blocs */
 function tighten(){if(!P())return;const L=document.querySelector('.lay.L-p');if(!L||L.__t)return;L.__t=1;
   const K=[...L.children].filter(e=>getComputedStyle(e).position==='absolute');

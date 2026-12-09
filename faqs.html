@@ -255,6 +255,9 @@ a.lang{display:flex;align-items:center;justify-content:center}
 html,body{overflow-x:clip}
 .btn{box-sizing:border-box}
 .tk.paused .tr{animation-play-state:paused!important}
+@media (hover:none){.tk:hover .tr{animation-play-state:running}}
+.tkbtn{position:absolute;right:14px;top:10px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,47,136,.85);color:#fff;font:700 15px/38px InterF,sans-serif;text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:0}
+.tkbtn:hover{background:#FF781C}
 .cci.hasinfo{cursor:pointer}
 .cci .mi{position:absolute;inset:0;border-radius:10px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 .cci.open .mi{opacity:1;pointer-events:auto}
@@ -538,8 +541,9 @@ if(track){const offs=(track.dataset.offs||'0,418,822,1226').split(',').map(Numbe
   const inZone=()=>{const r=zone.getBoundingClientRect(),c=(r.top+r.bottom)/2;return r.height>0&&c>innerHeight*.2&&c<innerHeight*.8};
   const step=dir=>{const n=si+dir;if(n<0||n>last||!inZone())return false;if(Date.now()>lock){gos(n);lock=Date.now()+700}return true};
   addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<4)return;if(step(e.deltaY>0?1:-1))e.preventDefault()},{passive:false});
-  addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-  addEventListener('touchmove',e=>{if(ty==null)return;const dy=ty-e.touches[0].clientY;if(Math.abs(dy)<30)return;if(step(dy>0?1:-1)){e.preventDefault();ty=e.touches[0].clientY}else ty=null},{passive:false});
+  /* 08/12/2026 : au doigt, la page défile normalement ; on change d'étape en glissant à gauche / à droite sur le bloc */
+  let tx0=null,ty0=0;zone.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+  zone.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;tx0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){const n=si+(dx<0?1:-1);if(n>=0&&n<=last)gos(n)}},{passive:true});
   addEventListener('keydown',e=>{if((e.key==='ArrowDown'||e.key==='ArrowUp')&&step(e.key==='ArrowDown'?1:-1))e.preventDefault()})}
 
 /* tickers (100 px/s, pause on hover) */
@@ -559,7 +563,30 @@ const placed=[
  ['placed/zhao.jpg','GISELLE ZHAO','UC Berkeley','NCAA D1'],
  ['placed/chouvin.jpg','CLÉMENCE CHOUVIN','Elon University','NCAA D1'],
  ['Oz64sNKWRt01S8aaMhNa6SylzQ.jpg','MAYLIS LAMOURE','University of South Carolina','NCAA D1'],
- ['PJkAsetZuqMtfRDePwjOt9nkGL4.jpg','FAUSTINE ERRECADE','University of Notre Dame','NCAA D1']];
+ ['PJkAsetZuqMtfRDePwjOt9nkGL4.jpg','FAUSTINE ERRECADE','University of Notre Dame','NCAA D1'],
+ ['placed/agathe-lacoste.jpg','AGATHE LACOSTE','Texas A&M International','NCAA D2'],
+ ['placed/ambre-boullot.jpg','AMBRE BOULLOT','Manhattan University','NCAA D1'],
+ ['placed/ambre-matlega.jpg','AMBRE MATLEGA','High Point University','NCAA D1'],
+ ['placed/aubane-statiotis.jpg','AUBANE STATIOTIS','Eckerd College','NCAA D2'],
+ ['placed/camille-padieu.jpg','CAMILLE PADIEU','Eckerd College','NCAA D2'],
+ ['placed/camille-rosier.jpg','CAMILLE ROSIER','University of Illinois Chicago','NCAA D1'],
+ ['placed/charlotte-bouquet.jpg','CHARLOTTE BOUQUET','University of Louisiana Monroe','NCAA D1'],
+ ['placed/cloe-poizac.jpg','CLOÉ POIZAC','University of Arkansas at Little Rock','NCAA D1'],
+ ['placed/edouard-petit.jpg','EDOUARD PETIT','Wayland Baptist University','NAIA'],
+ ['placed/florian-simon.jpg','FLORIAN SIMON','Texas A&M University-Victoria','NAIA'],
+ ['placed/ines-marty.jpg','INÈS MARTY','Wingate University','NCAA D2'],
+ ['placed/jules-de-brauwere.jpg','JULES DE BRAUWERE','Kansas State University','NCAA D1'],
+ ['placed/juliette-daviau.jpg','JULIETTE DAVIAU','University of Montevallo','NCAA D2'],
+ ['placed/lauren-thompstone.jpg','LAUREN THOMPSTONE','Penn State University','NCAA D1'],
+ ['placed/lehane-louis-dumond.jpg','LEHANE LOUIS-DUMOND','Lee University','NCAA D2'],
+ ['placed/leo-molino.jpg','LÉO MOLINO','Texas A&M University-Victoria','NAIA'],
+ ['placed/louis-delattre.jpg','LOUIS DELATTRE','Sterling College','NAIA'],
+ ['placed/lucas-raoul.jpg','LUCAS RAOUL','University of Northern Colorado','NCAA D1'],
+ ['placed/romane-lacoste.jpg','ROMANE LACOSTE','Midwestern State University','NCAA D2'],
+ ['placed/samuel-guigui-baruchel.jpg','SAMUEL GUIGUI-BARUCHEL','Lander University','NCAA D2'],
+ ['placed/sarah-cuney.jpg','SARAH CUNEY','University of Missouri-St. Louis','NCAA D2'],
+ ['placed/tom-clarens.jpg','TOM CLARENS','Columbia College (Missouri)','NAIA'],
+ ['placed/zoe-rubichon.jpg','ZOÉ RUBICHON','Seattle University','NCAA D1']];
 const m1=$('.mq-placed',root);
 if(m1){m1.innerHTML=[...placed,...placed,...placed,...placed].map(f=>'<div class="pl"><img loading="lazy" src="assets/img/'+f[0]+'" alt="'+f[1]+'"><div class="cap"><b>'+f[1]+'</b><span>'+f[2]+'</span><span>'+f[3]+'</span></div></div>').join('');m1.style.animationDuration=(placed.length*2*234/100)+'s'}
 /* ===== JOUEURS COMMITTED — une ligne par joueur ===== */
@@ -610,7 +637,7 @@ function dots(){document.querySelectorAll('[data-x=npdots]').forEach(d=>{const t
   const b=t.offsetTop+t.offsetHeight;if(d.offsetTop<b+8)d.style.top=(b+12)+'px'})}
 /* cartes histoire / agents : infos au toucher (copiées de la version ordinateur) */
 function info(){const hv=[...document.querySelectorAll('.lay.L-d .hv')];if(!hv.length)return;
-  const key=e=>(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
+  const key=e=>(e.textContent||'').normalize('NFC').toUpperCase().replace(/\s+/g,' ').trim().slice(0,40);
   const map=new Map();hv.forEach(h=>{const n=h.querySelector('.hn'),i=h.querySelector('.hh');if(n&&i)map.set(key(n),{h,i})});
   document.querySelectorAll('.lay:not(.L-d) .cci').forEach(c=>{if(c.__mi)return;const m=map.get(key(c));if(!m)return;c.__mi=1;
     const W=m.h.offsetWidth||parseFloat(m.h.style.width),H=m.h.offsetHeight||parseFloat(m.h.style.height);
@@ -625,7 +652,13 @@ function info(){const hv=[...document.querySelectorAll('.lay.L-d .hv')];if(!hv.l
   /* ordinateur / tablette : un clic ouvre aussi (pas seulement le survol) */
   document.querySelectorAll('.lay .hv').forEach(h=>{if(h.__c)return;h.__c=1;h.addEventListener('click',e=>{if(e.target.closest('a'))return;h.classList.toggle('open')})})}
 /* bandeaux défilants : un toucher met en pause / relance */
-function ticks(){document.querySelectorAll('.tk').forEach(t=>{if(t.__p)return;t.__p=1;t.addEventListener('click',e=>{if(e.target.closest('a'))return;t.classList.toggle('paused')})})}
+function ticks(){const fr=document.documentElement.lang!=='en';document.querySelectorAll('.tk').forEach(t=>{if(t.__p)return;t.__p=1;
+  const b=document.createElement('button');b.type='button';b.className='tkbtn';
+  const upd=()=>{const p=t.classList.contains('paused');b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?(fr?'Relancer le défilement':'Resume scrolling'):(fr?'Mettre en pause':'Pause scrolling'))};
+  upd();t.appendChild(b);
+  const tog=()=>{t.classList.toggle('paused');upd()};
+  b.addEventListener('click',e=>{e.stopPropagation();tog()});
+  t.addEventListener('click',e=>{if(e.target.closest('a,button'))return;tog()})})}
 /* téléphone : on resserre les grands blancs verticaux entre deux blocs */
 function tighten(){if(!P())return;const L=document.querySelector('.lay.L-p');if(!L||L.__t)return;L.__t=1;
   const K=[...L.children].filter(e=>getComputedStyle(e).position==='absolute');
